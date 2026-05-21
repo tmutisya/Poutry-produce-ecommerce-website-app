@@ -1,0 +1,6 @@
+{
+  "name": "Feather & Flock Poultry Farm",
+  "description": "Preeminent organic poultry producer in the region. Fast local home delivery for farm-fresh free-range eggs and premium broilers. Build your custom farm basket today.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

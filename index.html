@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      (function() {
+        if (typeof window !== 'undefined') {
+          // Safeguard window.matchMedia to prevent "Cannot read properties of undefined (reading 'addListener')"
+          var originalMatchMedia = window.matchMedia;
+          window.matchMedia = function(query) {
+            var result = null;
+            if (originalMatchMedia) {
+              try {
+                result = originalMatchMedia.call(window, query);
+              } catch (e) {
+                console.warn("original matchMedia failed", e);
+              }
+            }
+            if (!result) {
+              result = {
+                matches: false,
+                media: query || '',
+                onchange: null,
+                addListener: function() {},
+                removeListener: function() {},
+                addEventListener: function() {},
+                removeEventListener: function() {},
+                dispatchEvent: function() { return false; }
+              };
+            } else {
+              if (typeof result.addListener !== 'function') {
+                result.addListener = function(cb) {
+                  if (typeof result.addEventListener === 'function') {
+                    result.addEventListener('change', cb);
+                  }
+                };
+              }
+              if (typeof result.removeListener !== 'function') {
+                result.removeListener = function(cb) {
+                  if (typeof result.removeEventListener === 'function') {
+                    result.removeEventListener('change', cb);
+                  }
+                };
+              }
+              if (typeof result.addEventListener !== 'function') {
+                result.addEventListener = function(type, cb) {
+                  if (typeof result.addListener === 'function') {
+                    result.addListener(cb);
+                  }
+                };
+              }
+              if (typeof result.removeEventListener !== 'function') {
+                result.removeEventListener = function(type, cb) {
+                  if (typeof result.removeListener === 'function') {
+                    result.removeListener(cb);
+                  }
+                };
+              }
+            }
+            return result;
+          };
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
